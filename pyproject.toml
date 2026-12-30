@@ -1,0 +1,61 @@
+[build-system]
+requires = [
+  "setuptools",
+  "torch >= 2.3.0", 
+  "ninja",
+  "packaging",
+  "cpufeature"
+  ]
+build-backend = "setuptools.build_meta"
+
+[project]
+
+name = "tandemmoe"
+
+dynamic = ["version"]
+
+dependencies = [
+  "torch >= 2.3.0",
+  "transformers == 4.43.2",
+  "accelerate >= 0.31.0",
+  "sentencepiece >= 0.1.97",
+  "setuptools",
+  "ninja",
+  "wheel",
+  "build",
+  "protobuf",
+  "datasets",
+  "pyyaml"
+]
+
+requires-python = ">=3.10"
+
+authors = [
+  {name = "TandemMoE Authors"}
+]
+
+description = "TandemMoE: deadline-aware CPU-GPU heterogeneous inference for sparse Mixture-of-Experts models."
+
+readme = "README.md"
+license = {file = "LICENSE"}
+
+keywords = ["moe", "inference", "tandemmoe", "hybrid-cpu-gpu"]
+
+classifiers = [
+  "Development Status :: 4 - Beta",
+  "Programming Language :: Python :: 3.10",
+  "Programming Language :: Python :: 3.11",
+  "Programming Language :: Python :: 3.12"
+]
+
+[project.urls]
+Repository = "https://github.com/LinT-DD/TandemMoE"
+
+[tool.setuptools.packages.find]
+where = ["./", ]
+include = ["ktransformers*"]
+namespaces = false
+[tool.black]
+line-length = 120
+preview = true
+unstable = true

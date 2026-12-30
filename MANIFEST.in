@@ -1,0 +1,11 @@
+graft third_party
+graft ktransformers
+include LICENSE README.md run_tandem.py benchmark_compare.py tandem_calibrate.py
+include tandem_device_profile.py tandem_policy.py tandem_affinity.py
+include profile_packed_transfer.py
+prune ktransformers.egg-info
+prune ktransformers/ktransformers_ext/build
+prune third_party/llama.cpp/models
+global-exclude *.py[cod]
+global-exclude *.so
+global-exclude *.o
